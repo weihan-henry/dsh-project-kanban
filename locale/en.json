@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Project kanban",
+    "description": "Track workspace tasks in a right-sidebar tab beside the main chat. Five horizontally scrollable columns (Todo, Doing, Review, Done, Backlog) with Markdown descriptions, subcards, prerequisites, priorities, dates, Ctrl/Cmd and marquee selection, and one-click quoting into the current chat. Boards are stored per working directory under ~/.dsh/projects_kanban and can be edited by agents through six kanban tools. Works with or without dsh-better-sidebar. Local work directories only; no multi-user sync."
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "name": "dsh-project-kanban",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Workspace task kanban for DeepSeek Harness: a scrollable five-column board in the right sidebar with project-aware persistence and agent tools.",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "lib",
+    "locale",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "cordis.patch.yml"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "icon": "./icon.svg",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
+    }
+  },
+  "devDependencies": {
+    "dompurify": "^3.5.1",
+    "esbuild": "^0.28.2",
+    "marked": "^18.4.2"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  },
+  "dependencies": {
+    "@milkdown/core": "7.26.0",
+    "@milkdown/plugin-clipboard": "7.26.0",
+    "@milkdown/plugin-history": "7.26.0",
+    "@milkdown/plugin-listener": "7.26.0",
+    "@milkdown/plugin-trailing": "7.26.0",
+    "@milkdown/preset-commonmark": "7.26.0",
+    "@milkdown/preset-gfm": "7.26.0",
+    "@milkdown/utils": "7.26.0"
+  }
+}
